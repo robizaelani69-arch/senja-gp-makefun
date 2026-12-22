@@ -6,7 +6,7 @@
 // MAKEFUN_OUTPUT_DIR at a scratch folder instead:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, type DossierCaps } from './vendor/makefun-game.ts';
@@ -25,6 +25,9 @@ const caps: DossierCaps = {
   game_path_max_bytes: 1000,
 };
 
+if (!existsSync(join(here, 'game', 'index.html'))) {
+  throw new Error('game/index.html is missing beside main.ts');
+}
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'game'), join(out, 'game'), { recursive: true });
 mkdirSync(join(out, 'screenshots'), { recursive: true });
@@ -33,3 +36,4 @@ if (existsSync(join(here, 'screenshots'))) {
 }
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
 console.log('Senja GP dossier written to', join(out, 'dossier.json'));
+console.log('dossier.json size:', statSync(join(out, 'dossier.json')).size, 'bytes');
