@@ -35,5 +35,9 @@ if (existsSync(join(here, 'screenshots'))) {
   cpSync(join(here, 'screenshots'), join(out, 'screenshots'), { recursive: true });
 }
 writeFileSync(join(out, 'dossier.json'), buildDossier(out, caps));
-console.log('Senja GP dossier written to', join(out, 'dossier.json'));
+console.log('Senja GP (Round 2 build: coins, item crates, difficulty,');
+console.log('guardrails, bunting, adaptive resolution) dossier written to',
+  join(out, 'dossier.json'));
+console.log('game/index.html size:',
+  statSync(join(here, 'game', 'index.html')).size, 'bytes');
 console.log('dossier.json size:', statSync(join(out, 'dossier.json')).size, 'bytes');
